@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIZH FOOD — Food in Motion</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --orange:#ff7900;
+  --orange2:#ff5b00;
+  --cream:#fff3e6;
+  --dark:#211b17;
+  --muted:#8a7d73;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,Arial,sans-serif;background:#fffaf5;color:var(--dark)}
+button,input{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #f3e8df}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}
+.logo span{color:var(--orange)}
+.nav{display:flex;gap:28px;font-size:13px;font-weight:800}
+.nav a:hover{color:var(--orange)}
+.header-actions{display:flex;gap:10px}
+.header-actions button{border:0;border-radius:30px;padding:11px 17px;background:var(--cream);font-weight:800}
+.header-actions .cart-btn{background:var(--orange);color:white}
+.hero{min-height:560px;padding:65px 9%;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;background:radial-gradient(circle at 75% 45%,#ffdfbd,transparent 38%),linear-gradient(120deg,#fff8f1,#ffead8)}
+.eyebrow{font-size:11px;letter-spacing:3px;font-weight:900;color:var(--orange2)}
+.hero h1{font-size:clamp(42px,5.4vw,75px);line-height:.99;letter-spacing:-4px;margin:22px 0;font-weight:900}
+.hero h1 span,.promo h2 span{color:var(--orange)}
+.hero p{color:var(--muted);line-height:1.8;max-width:390px;margin-bottom:25px}
+.primary{display:inline-flex;justify-content:center;align-items:center;gap:12px;border:0;border-radius:35px;padding:15px 24px;background:linear-gradient(120deg,#ff8a00,#ff5b00);color:white;font-size:13px;font-weight:900;box-shadow:0 8px 22px #ff790044;transition:.2s}
+.primary:hover{transform:translateY(-3px)}
+.rating{margin-top:30px;font-size:13px;font-weight:900}
+.rating small{display:block;color:var(--muted);font-weight:500;margin-top:5px}
+.hero-art{height:400px;display:grid;place-items:center;position:relative}
+.hero-burger{font-size:clamp(140px,18vw,225px);z-index:2;filter:drop-shadow(0 22px 15px #8e451b40);animation:float 3s ease-in-out infinite}
+.platform{position:absolute;bottom:25px;width:85%;height:85px;border-radius:50%;background:linear-gradient(180deg,#ffb35f,#f16b00 65%,#a84300);box-shadow:0 20px 30px #a84a263b,inset 0 8px 10px #fff7;display:grid;place-items:center;color:white;font-size:11px;font-weight:900;letter-spacing:4px}
+.orbit{position:absolute;width:85%;height:85%;border:2px solid #ff9a4266;border-radius:50%;transform:rotate(-20deg)}
+.orbit.two{width:65%;height:105%;transform:rotate(45deg)}
+.float{position:absolute;font-size:42px;z-index:3;animation:float 4s infinite}
+.f1{left:3%;top:20%}.f2{right:5%;top:10%}.f3{right:2%;bottom:30%}
+@keyframes float{50%{transform:translateY(-15px) rotate(5deg)}}
+.categories{padding:45px 7% 20px}
+h2{font-size:27px;letter-spacing:-1px}
+.category-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.category{background:white;border:1px solid #f1e7de;padding:12px 17px;border-radius:30px;font-size:12px;font-weight:800;transition:.2s}
+.category.active,.category:hover{background:var(--orange);color:white;border-color:var(--orange)}
+.menu{padding:40px 7% 75px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.heading h2{margin-top:8px}
+#search{width:250px;padding:14px 18px;border:1px solid #eee0d5;border-radius:30px;outline:none;background:white}
+#search:focus{border-color:var(--orange)}
+.menu-layout{display:grid;grid-template-columns:1.5fr .8fr;gap:25px;align-items:start}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:white;border:1px solid #f2e9e1;border-radius:22px;padding:13px;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 30px #54290014}
+.food-image{height:135px;border-radius:16px;background:var(--cream);display:grid;place-items:center;font-size:76px;cursor:pointer}
+.info{padding:13px 2px 3px}
+.info h3{font-size:14px;margin-bottom:6px}
+.info p{font-size:11px;color:var(--muted);min-height:32px;line-height:1.5}
+.product-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.price{font-weight:900;font-size:14px}
+.add{width:38px;height:38px;border:0;border-radius:50%;background:var(--orange);color:white;font-size:23px}
+.showcase{position:sticky;top:95px;text-align:center;background:linear-gradient(150deg,#fff0df,#ffe0bd);border:1px solid #ffe0c5;border-radius:25px;padding:24px;overflow:hidden}
+.showcase h3{font-size:17px;margin:12px 0}
+.showcase p{font-size:12px;color:var(--muted)}
+.turntable{height:220px;display:grid;place-items:center;position:relative;margin:10px 0}
+.ring{position:absolute;width:205px;height:205px;border:3px dashed #ff9c4c;border-radius:50%;animation:spin 14s linear infinite}
+.plate{width:175px;height:175px;border:9px solid white;border-radius:50%;background:linear-gradient(145deg,#fff,#f1d6c1);box-shadow:0 12px 30px #9a4c2529,inset 0 0 0 2px #e6cbb6;display:grid;place-items:center;animation:spin 12s linear infinite}
+.selected-food{font-size:82px;animation:counter 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes counter{to{transform:rotate(-360deg)}}
+.paused .ring,.paused .plate,.paused .selected-food{animation-play-state:paused}
+.selected-price{display:block;color:var(--orange2);font-size:23px;margin:12px}
+.full{width:100%}
+.pause-btn{border:0;background:transparent;color:#8d5b39;font-size:11px;margin-top:14px;font-weight:800}
+.promo{margin:5px 7% 65px;padding:45px;border-radius:30px;background:linear-gradient(110deg,#ff9b35,#ff6600);color:white;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.promo h2{font-size:clamp(27px,4vw,45px);margin:15px 0;line-height:1.1}
+.promo .eyebrow,.promo h2 span{color:#fff5e8}
+.promo p{font-size:13px;margin-bottom:20px}
+.promo .primary{background:white;color:var(--orange2)}
+.promo-art{font-size:clamp(55px,10vw,115px);transform:rotate(-10deg)}
+.about{text-align:center;padding:55px 12% 75px}
+.about h2{font-size:clamp(28px,4vw,42px);max-width:650px;margin:15px auto}
+.about p{max-width:650px;margin:auto;color:var(--muted);line-height:1.8;font-size:14px}
+footer{background:#211b17;color:white;padding:45px 7%;text-align:center}
+footer .logo{font-size:27px}
+footer .logo span{color:#ff8a00}
+footer p{color:#ff9b43;margin:12px 0 20px;font-size:11px;letter-spacing:3px}
+.social{display:flex;justify-content:center;gap:22px;margin-bottom:20px;font-size:12px}
+footer small{color:#a99c91}
+.overlay{position:fixed;inset:0;background:#0008;z-index:50;display:none;justify-content:flex-end}
+.overlay.open{display:flex}
+.panel{width:min(440px,100%);height:100%;background:white;padding:24px;display:flex;flex-direction:column;animation:slide .25s}
+@keyframes slide{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.cart-heading{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid #eee}
+.close{border:0;background:var(--cream);width:38px;height:38px;border-radius:50%}
+.cart-items{flex:1;overflow:auto;padding:15px 0}
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f2eee9}
+.cart-emoji{width:55px;height:55px;display:grid;place-items:center;background:var(--cream);border-radius:13px;font-size:30px}
+.cart-info{flex:1}
+.cart-info h4{font-size:13px}
+.cart-info p{color:var(--orange2);font-size:12px;font-weight:800;margin-top:5px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{border:0;background:var(--cream);width:27px;height:27px;border-radius:50%}
+.cart-bottom{border-top:1px solid #eee;padding-top:18px}
+.total{display:flex;justify-content:space-between;font-weight:900;margin-bottom:17px}
+.empty{text-align:center;color:var(--muted);padding:45px 10px;font-size:14px}
+.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,100px);background:#211b17;color:white;padding:13px 22px;border-radius:30px;font-size:13px;z-index:100;opacity:0;transition:.3s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:900px){
+ .nav{display:none}.hero{grid-template-columns:1fr;text-align:center;padding:50px 7%}
+ .hero p{margin-left:auto;margin-right:auto}.hero-art{height:310px}
+ .menu-layout{grid-template-columns:1fr}.showcase{position:static}
+}
+@media(max-width:560px){
+ .header{height:68px;padding:0 5%}.logo{font-size:20px}
+ .header-actions button{padding:9px 12px}
+ .hero h1{letter-spacing:-2px}.hero-art{height:255px}
+ .categories,.menu{padding-left:5%;padding-right:5%}
+ .category{padding:10px 12px;font-size:10px}
+ .heading{flex-direction:column;align-items:stretch;gap:15px}
+ #search{width:100%}.products{gap:9px}
+ .card{padding:9px}.food-image{height:105px;font-size:59px}
+ .info h3{font-size:12px}.info p{font-size:10px}
+ .price{font-size:12px}.promo{margin-left:5%;margin-right:5%;padding:23px}
+ .promo-art{font-size:45px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#">✦ JIZH <span>FOOD</span></a>
+  <nav class="nav">
+    <a href="#home">Главная</a>
+    <a href="#menu">Меню</a>
+    <a href="#about">О нас</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <div class="header-actions">
+    <button id="account">♙ Аккаунт</button>
+    <button class="cart-btn" id="openCart">🛒 <span id="count">0</span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <span class="eyebrow">✦ FOOD IN MOTION</span>
+    <h1>ВКУС,<br>КОТОРЫЙ <span>ВДОХНОВЛЯЕТ!</span></h1>
+    <p>Почувствуй настоящий вкус счастья вместе с JIZH FOOD. Выбирай любимые блюда и наслаждайся каждым кусочком.</p>
+    <a href="#menu" class="primary">Выбрать еду →</a>
+    <div class="rating">⭐ 4.9 <small>Демонстрационный рейтинг</small></div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit"></div><div class="orbit two"></div>
+    <div class="hero-burger">🍔</div>
+    <div class="float f1">🍟</div><div class="float f2">🍅</div><div class="float f3">🥤</div>
+    <div class="platform">JIZH FOOD</div>
+  </div>
+</section>
+
+<section class="categories">
+  <h2>Что будем заказывать?</h2>
+  <div class="category-list" id="categories">
+    <button class="category active" data-cat="all">🍽️ Всё меню</button>
+    <button class="category" data-cat="burgers">🍔 Бургеры</button>
+    <button class="category" data-cat="pizza">🍕 Пицца</button>
+    <button class="category" data-cat="snacks">🍟 Закуски</button>
+    <button class="category" data-cat="hotdogs">🌭 Хот-доги</button>
+    <button class="category" data-cat="chicken">🍗 Курица</button>
+    <button class="category" data-cat="drinks">🥤 Напитки</button>
+    <button class="category" data-cat="desserts">🍩 Десерты</button>
+    <button class="category" data-cat="combo">🍱 Комбо</button>
+  </div>
+</section>
+
+<section class="menu" id="menu">
+  <div class="heading">
+    <div><span class="eyebrow">НАШЕ МЕНЮ</span><h2>Выбирай свой вкус</h2></div>
+    <input id="search" type="search" placeholder="🔍 Поиск блюда...">
+  </div>
+  <div class="menu-layout">
+    <div class="products" id="products"></div>
+    <aside class="showcase">
+      <span class="eyebrow">FOOD IN MOTION</span>
+      <h3>Твой выбор — в центре внимания</h3>
+      <div class="turntable" id="turntable">
+        <div class="ring"></div>
+        <div class="plate"><div class="selected-food" id="selectedFood">🍔</div></div>
+      </div>
+      <h3 id="selectedName">Классический бургер</h3>
+      <p id="selectedDesc">Вкусная классика на каждый день.</p>
+      <strong class="selected-price" id="selectedPrice">420 сом</strong>
+      <button class="primary full" id="selectedAdd">Добавить в корзину +</button>
+      <button class="pause-btn" id="pause">Ⅱ Остановить вращение</button>
+    </aside>
+  </div>
+</section>
+
+<section class="promo">
+  <div>
+    <span class="eyebrow">СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ</span>
+    <h2>Больше вкуса.<br><span>Больше удовольствия.</span></h2>
+    <p>Собери свой набор в разделе комбо.</p>
+    <a href="#menu" class="primary">Смотреть меню →</a>
+  </div>
+  <div class="promo-art">🍔 🍟 🥤</div>
+</section>
+
+<section class="about" id="about">
+  <span class="eyebrow">О НАС</span>
+  <h2>Мы создаём настроение через вкус.</h2>
+  <p>JIZH FOOD — учебный проект современного фастфуд-магазина. Здесь можно выбирать любимые блюда и оформлять демонстрационные заказы.</p>
+</section>
+</main>
+
+<footer id="contacts">
+  <div class="logo">JIZH <span>FOOD</span></div>
+  <p>FOOD IN MOTION.</p>
+  <div class="social">
+    <a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Telegram</a>
+  </div>
+  <small>Учебный проект. Все заказы демонстрационные.</small>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="panel">
+    <div class="cart-heading"><h2>Твоя корзина</h2><button class="close" id="closeCart">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom">
+      <div class="total"><span>Итого:</span><strong id="total">0 сом</strong></div>
+      <button class="primary full" id="checkout">Оформить заказ</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+ {id:1,name:"Классический бургер",cat:"burgers",price:420,emoji:"🍔",desc:"Сочная котлета, сыр и свежие овощи."},
+ {id:2,name:"Чизбургер",cat:"burgers",price:450,emoji:"🍔",desc:"Двойной сыр и фирменный соус."},
+ {id:3,name:"Двойной бургер",cat:"burgers",price:550,emoji:"🍔",desc:"Две котлеты и много сыра."},
+ {id:4,name:"BBQ бургер",cat:"burgers",price:490,emoji:"🍔",desc:"Соус барбекю и сочная котлета."},
+ {id:5,name:"Острый бургер",cat:"burgers",price:470,emoji:"🍔",desc:"Острый соус и свежие овощи."},
+ {id:6,name:"Пепперони",cat:"pizza",price:650,emoji:"🍕",desc:"Пицца с пепперони и сыром."},
+ {id:7,name:"Маргарита",cat:"pizza",price:580,emoji:"🍕",desc:"Томатный соус, сыр и базилик."},
+ {id:8,name:"Мясная пицца",cat:"pizza",price:720,emoji:"🍕",desc:"Сочная начинка из мяса."},
+ {id:9,name:"Сырная пицца",cat:"pizza",price:680,emoji:"🍕",desc:"Много расплавленного сыра."},
+ {id:10,name:"Картошка фри",cat:"snacks",price:250,emoji:"🍟",desc:"Хрустящая картошка с солью."},
+ {id:11,name:"Наггетсы",cat:"snacks",price:320,emoji:"🍗",desc:"Хрустящие куриные кусочки."},
+ {id:12,name:"Луковые кольца",cat:"snacks",price:280,emoji:"🧅",desc:"Хрустящие кольца в панировке."},
+ {id:13,name:"Сырные палочки",cat:"snacks",price:350,emoji:"🧀",desc:"Тянущийся сыр в хрустящей корочке."},
+ {id:14,name:"Картофель по-деревенски",cat:"snacks",price:290,emoji:"🥔",desc:"Картофель с ароматными специями."},
+ {id:15,name:"Хот-дог Classic",cat:"hotdogs",price:300,emoji:"🌭",desc:"Сосиска, соус и мягкая булочка."},
+ {id:16,name:"Чиз-дог",cat:"hotdogs",price:350,emoji:"🌭",desc:"Хот-дог с расплавленным сыром."},
+ {id:17,name:"Острый хот-дог",cat:"hotdogs",price:330,emoji:"🌭",desc:"Острый соус и хрустящий лук."},
+ {id:18,name:"Куриные крылышки",cat:"chicken",price:390,emoji:"🍗",desc:"Сочные крылышки с соусом."},
+ {id:19,name:"Куриные стрипсы",cat:"chicken",price:360,emoji:"🍗",desc:"Нежное куриное филе в панировке."},
+ {id:20,name:"Куриный бокс",cat:"chicken",price:520,emoji:"🍗",desc:"Большая порция курицы."},
+ {id:21,name:"Острые крылышки",cat:"chicken",price:420,emoji:"🍗",desc:"Крылышки с острым соусом."},
+ {id:22,name:"Кола",cat:"drinks",price:120,emoji:"🥤",desc:"Освежающий холодный напиток."},
+ {id:23,name:"Лимонад",cat:"drinks",price:160,emoji:"🍹",desc:"Фруктовый освежающий лимонад."},
+ {id:24,name:"Молочный коктейль",cat:"drinks",price:240,emoji:"🥛",desc:"Нежный сливочный коктейль."},
+ {id:25,name:"Апельсиновый сок",cat:"drinks",price:180,emoji:"🧃",desc:"Сладкий фруктовый напиток."},
+ {id:26,name:"Пончик",cat:"desserts",price:180,emoji:"🍩",desc:"Сладкий пончик с глазурью."},
+ {id:27,name:"Чизкейк",cat:"desserts",price:290,emoji:"🍰",desc:"Нежный сливочный десерт."},
+ {id:28,name:"Шоколадный брауни",cat:"desserts",price:250,emoji:"🍫",desc:"Шоколадный десерт."},
+ {id:29,name:"Burger Combo",cat:"combo",price:790,emoji:"🍱",desc:"Бургер, картошка и напиток."},
+ {id:30,name:"Family Box",cat:"combo",price:1490,emoji:"🍱",desc:"Большой набор для компании."}
+];
+
+let cart = JSON.parse(localStorage.getItem("jizhCart") || "[]");
+let category = "all";
+let selected = products[0];
+let paused = false;
+
+const $ = id => document.getElementById(id);
+
+function toast(message){
+ $("toast").textContent=message;
+ $("toast").classList.add("show");
+ setTimeout(()=>$("toast").classList.remove("show"),2200);
+}
+
+function renderProducts(){
+ const query=$("search").value.toLowerCase();
+ const filtered=products.filter(p=>
+  (category==="all"||p.cat===category)&&
+  (p.name.toLowerCase().includes(query)||p.desc.toLowerCase().includes(query))
+ );
+ $("products").innerHTML="";
+ if(!filtered.length){
+  $("products").innerHTML='<div class="empty">Ничего не найдено.</div>';
+  return;
+ }
+ filtered.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="card";
+  card.innerHTML=`
+   <div class="food-image" data-select="${p.id}">${p.emoji}</div>
+   <div class="info">
+    <h3>${p.name}</h3><p>${p.desc}</p>
+    <div class="product-bottom">
+     <span class="price">${p.price} сом</span>
+     <button class="add" data-add="${p.id}" aria-label="Добавить в корзину">+</button>
+    </div>
+   </div>`;
+  $("products").appendChild(card);
+ });
+}
+
+function selectProduct(id){
+ const p=products.find(x=>x.id===Number(id));
+ if(!p)return;
+ selected=p;
+ $("selectedFood").textContent=p.emoji;
+ $("selectedName").textContent=p.name;
+ $("selectedDesc").textContent=p.desc;
+ $("selectedPrice").textContent=p.price+" сом";
+}
+
+function addToCart(id){
+ const p=products.find(x=>x.id===Number(id));
+ if(!p)return;
+ const old=cart.find(x=>x.id===p.id);
+ if(old)old.qty++;
+ else cart.push({...p,qty:1});
+ save();
+ renderCart();
+ toast(p.name+" добавлен в корзину!");
+}
+
+function save(){
+ localStorage.setItem("jizhCart",JSON.stringify(cart));
+}
+
+function quantity(id,change){
+ const item=cart.find(x=>x.id===Number(id));
+ if(!item)return;
+ item.qty+=change;
+ if(item.qty<=0)cart=cart.filter(x=>x.id!==Number(id));
+ save();
+ renderCart();
+}
+
+function renderCart(){
+ const count=cart.reduce((s,p)=>s+p.qty,0);
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ $("count").textContent=count;
+ $("total").textContent=total+" сом";
+ if(!cart.length){
+  $("cartItems").innerHTML='<div class="empty">🛒<br><br>Твоя корзина пока пуста.</div>';
+  return;
+ }
+ $("cartItems").innerHTML=cart.map(p=>`
+  <div class="cart-item">
+   <div class="cart-emoji">${p.emoji}</div>
+   <div class="cart-info"><h4>${p.name}</h4><p>${p.price*p.qty} сом</p></div>
+   <div class="qty">
+    <button data-minus="${p.id}">−</button>
+    <span>${p.qty}</span>
+    <button data-plus="${p.id}">+</button>
+   </div>
+  </div>`).join("");
+}
+
+$("categories").addEventListener("click",e=>{
+ const btn=e.target.closest("[data-cat]");
+ if(!btn)return;
+ document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ category=btn.dataset.cat;
+ renderProducts();
+});
+
+$("products").addEventListener("click",e=>{
+ const add=e.target.closest("[data-add]");
+ const image=e.target.closest("[data-select]");
+ if(add)addToCart(add.dataset.add);
+ else if(image){
+  selectProduct(image.dataset.select);
+  $("turntable").scrollIntoView({behavior:"smooth",block:"center"});
+ }
+});
+
+$("search").addEventListener("input",renderProducts);
+$("selectedAdd").addEventListener("click",()=>addToCart(selected.id));
+
+$("pause").addEventListener("click",()=>{
+ paused=!paused;
+ $("turntable").classList.toggle("paused",paused);
+ $("pause").textContent=paused?"▶ Запустить вращение":"Ⅱ Остановить вращение";
+});
+
+$("openCart").addEventListener("click",()=>$("overlay").classList.add("open"));
+$("closeCart").addEventListener("click",()=>$("overlay").classList.remove("open"));
+$("overlay").addEventListener("click",e=>{
+ if(e.target===$("overlay"))$("overlay").classList.remove("open");
+});
+
+$("cartItems").addEventListener("click",e=>{
+ const plus=e.target.closest("[data-plus]");
+ const minus=e.target.closest("[data-minus]");
+ if(plus)quantity(plus.dataset.plus,1);
+ if(minus)quantity(minus.dataset.minus,-1);
+});
+
+$("checkout").addEventListener("click",()=>{
+ if(!cart.length){toast("Сначала добавь товары в корзину.");return;}
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+ const number=Math.floor(10000+Math.random()*90000);
+ const orders=JSON.parse(localStorage.getItem("jizhOrders")||"[]");
+ orders.push({
+  number,
+  date:new Date().toLocaleString("ru-RU"),
+  total,
+  items:cart.map(p=>({...p})),
+  status:"Новый"
+ });
+ localStorage.setItem("jizhOrders",JSON.stringify(orders));
+ alert("JIZH FOOD\n\nДемонстрационный заказ №"+number+
+  "\nСумма: "+total+" сом\n\nЗаказ сохранён в этом браузере!");
+ cart=[];
+ save();
+ renderCart();
+ $("overlay").classList.remove("open");
+});
+
+$("account").addEventListener("click",()=>{
+ toast("Личный кабинет добавим следующим этапом!");
+});
+
+renderProducts();
+renderCart();
+selectProduct(1);
+</script>
+</body>
+</html>
